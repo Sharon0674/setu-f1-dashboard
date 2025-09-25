@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+.ButtonGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.ButtonGrid .Button {
+    margin-top: 0;
+}
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background-color: #1a202c;
+    color: #cbd5e0;
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+}
+
+.AppContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center vertically for login/profile */
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Prevent horizontal scroll from animation */
+}
+
+.DashboardWrapper {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* --- Header & Navigation --- */
+.Header { text-align: center; }
+.Header h1 { font-size: 3rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: #FFF; margin: 0; }
+.Header h1 span { color: #E10600; }
+.Header p { color: #718096; font-weight: 600; letter-spacing: 0.2em; margin-top: 4px; }
+
+.TopBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.TopBar h2 { margin: 0; }
+
+/* --- Cards --- */
+.Card {
+    background-color: rgba(26, 32, 44, 0.8);
+    backdrop-filter: blur(5px);
+    border: 1px solid #4A5568;
+    border-left: 4px solid #E10600;
+    padding: 24px 32px;
+    border-radius: 16px;
+    position: relative; /* Needed for animation positioning */
+    overflow: hidden;   /* Hide car animation outside the card */
+}
+
+.CardTitle {
+    font-size: 1.25rem; font-weight: 700; text-align: center; color: #FFF;
+    text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0; margin-bottom: 24px;
+}
+
+/* --- Forms & Buttons --- */
+.FormGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.FormItem { display: flex; flex-direction: column; }
+.InputGroup label { font-size: 0.875rem; font-weight: 500; color: #A0AEC0; margin-bottom: 4px;}
+.InputGroup input {
+    box-sizing: border-box; width: 100%; padding: 8px 12px; border-radius: 8px;
+    background-color: #1A202C; border: 1px solid #4A5568; color: #E2E8F0; font-family: 'Orbitron', sans-serif;
+}
+
+.Button {
+    width: 100%; padding: 12px; background-color: #E10600; color: #FFF; font-weight: 700;
+    font-size: 1.125rem; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 8px;
+    border: none; cursor: pointer; transition: background-color 0.2s ease-in-out; margin-top: 24px;
+}
+.Button:hover { background-color: #B80000; }
+.Button:disabled { background-color: #5A0000; cursor: wait; }
+
+.SecondaryButton {
+    background: none; border: 2px solid #4A5568; color: #A0AEC0; font-size: 0.9rem;
+    font-weight: bold; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+}
+.SecondaryButton:hover { background-color: #4A5568; color: #FFF; }
+
+/* --- Login & Profile Pages --- */
+.LoginPage, .ProfilePage { text-align: center; max-width: 450px; width: 100%; }
+.ProfilePage .Card { border-left: 4px solid #00D2BE; /* Profile accent color */ }
+
+.LoginImage { width: 150px; height: 150px; margin-bottom: 16px; }
+.ProfileImage { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #00D2BE; margin: 0 auto 16px; display: block; }
+.ProfileInfo p { margin: 8px 0; font-size: 1.1rem; }
+.ProfileInfo strong { color: #FFF; }
+
+.ProfileBackground {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: -1; opacity: 0.1;
+}
+
+/* --- Add Expense Modal --- */
+.ModalOverlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.ModalContent { width: 100%; max-width: 400px; }
+.ModalButtons { display: flex; gap: 16px; }
+
+/* --- Payment List --- */
+.PaymentList { display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; padding-right: 8px; }
+.PaymentItem { display: flex; align-items: center; gap: 12px; background-color: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; }
+.PaymentItem.disabled { opacity: 0.5; }
+.PaymentItem-grow { flex-grow: 1; }
+.PaymentItem input[type="number"], .PaymentItem input[type="date"] { width: 120px; text-align: right; padding: 4px 8px; }
+.DeleteButton { background: none; border: none; color: #E10600; font-size: 1.5rem; font-weight: bold; cursor: pointer; padding: 0 8px; }
+
+/* --- DYNAMIC ANIMATION STYLES --- */
+.ResultAnimationContainer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* Allows clicking through the animation layer */
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10; /* Brings animation to the front */
+}
+.CarFinishLine {
+    position: absolute; width: 200px; /* Adjust size as needed */
+    animation: drive-past 3s ease-in-out forwards;
+}
+@keyframes drive-past {
+    0% { transform: translateX(-150%); }
+    100% { transform: translateX(150%); }
+}
+.CarBreakdown {
+    width: 150px; /* Adjust size as needed */
+    animation: shake-and-fade 4s ease-in-out forwards;
+}
+@keyframes shake-and-fade {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    25% { opacity: 1; transform: translate(-1px, 2px) rotate(-1deg); }
+    50% { opacity: 1; transform: translate(1px, -1px) rotate(1deg); }
+    75% { opacity: 1; transform: translate(-1px, 2px) rotate(0deg); }
+    100% { opacity: 0; transform: translate(1px, -1px) rotate(1deg); }
+}
+
+/* --- Chart & Summary --- */
+.SummaryCard { margin-top: 24px; padding: 16px; border-radius: 8px; text-align: center; font-weight: bold; color: white; }
+.SummaryCard.green { background-color: #2F855A; }
+.SummaryCard.yellow { background-color: #D69E2E; color: #1A202C; }
+.SummaryCard.red { background-color: #C53030; }
+.ChartContainer { width: 100%; height: 400px; position: relative; }
